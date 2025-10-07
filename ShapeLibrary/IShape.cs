@@ -15,11 +15,11 @@ namespace ShapeLibrary
         /// The vertices that make up the shape.
         /// The list of vertices is created automatically when the property is accessed and cached
         /// </summary>
-        List<Vector> Vertices { get; }
+        public List<Vector> Vertices { get; }
 
         /// <summary>
         /// The color of the shape
         /// </summary>
-        Colour Colour { get; }
+        public Colour Colour { get; }
     }
 }

@@ -1,10 +1,11 @@
 using System.Drawing;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography.X509Certificates;
+using System.Runtime.CompilerServices;
+
+[assembly: InternalsVisibleTo("ShapeLibraryTests")]
 
 namespace ShapeLibrary
 {
-    public class Rectangle : IRectangle
+    internal class Rectangle : IRectangle
     {
         /// <summary>
         /// The x coord of the upper left corner of the rectangle
@@ -38,7 +39,7 @@ namespace ShapeLibrary
             }
         }
 
-        private List<Vector> _vertices;
+        private List<Vector>? _vertices;
         /// <summary>
         /// The colour of the rectangle
         /// </summary>
