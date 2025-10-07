@@ -12,13 +12,9 @@ public static class ShapesFactory
     }
 
 
-    public static IRectangle CreateCircle(float x, float y, float width, float height, Colour colour)
+    public static IRectangle CreateRectangle(float x, float y, float width, float height, Colour colour)
     {
         return new Rectangle(x, y, width, height, colour);
     }
-
-
-
-
 
 }
