@@ -39,16 +39,21 @@ namespace ShapeLibrary
         }
 
         private List<Vector> _vertices;
+        /// <summary>
+        /// The colour of the rectangle
+        /// </summary>
+        public Colour Colour { get; }
 
 
 
 
-        public Rectangle(float x, float y, float width, float height)
+        public Rectangle(float x, float y, float width, float height, Colour colour)
         {
             this.X = x;
             this.Y = y;
             this.Width = width;
             this.Height = height;
+            this.Colour = colour;
         }
 
 

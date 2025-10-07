@@ -9,7 +9,7 @@ public sealed class RectangleTest
     [TestMethod]
     public void InitializeVertices_ReturnTrue()
     {
-        Rectangle r1 = new Rectangle(50, 50, 100, 100);
+        Rectangle r1 = new Rectangle(50, 50, 100, 100, new Colour(255, 0, 0));
 
         List<Vector> expectedList = new List<Vector>
         {
