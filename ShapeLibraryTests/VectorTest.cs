@@ -62,7 +62,7 @@ public sealed class VectorTest
     {
         Vector v1 = new Vector(0, 1);
 
-        double magnitude = Magnitude(v1);
+        float magnitude = Magnitude(v1);
 
         Assert.AreEqual(1, magnitude);
     }
@@ -72,7 +72,7 @@ public sealed class VectorTest
     {
         Vector v1 = new Vector(0, 2);
 
-        double magnitude = Magnitude(v1);
+        float magnitude = Magnitude(v1);
 
         Vector normalizedVector = v1 / magnitude;
 

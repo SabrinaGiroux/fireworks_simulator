@@ -2,10 +2,10 @@ namespace ShapeLibrary;
 
 public struct Vector
 {
-    public double X { get; }
-    public double Y { get; }
+    public float X { get; }
+    public float Y { get; }
 
-    public Vector(double x, double y)
+    public Vector(float x, float y)
     {
         X = x;
         Y = y;
@@ -20,8 +20,8 @@ public struct Vector
 
     public static Vector operator + (Vector a, Vector b)
     {
-        double newX = a.X + b.X;
-        double newY = a.Y + b.Y;
+        float newX = a.X + b.X;
+        float newY = a.Y + b.Y;
 
         return new Vector(newX, newY);
     }
@@ -29,33 +29,33 @@ public struct Vector
 
     public static Vector operator - (Vector a, Vector b)
     {
-        double newX = a.X - b.X;
-        double newY = a.Y - b.Y;
+        float newX = a.X - b.X;
+        float newY = a.Y - b.Y;
 
         return new Vector(newX, newY);
     }
 
 
-    public static Vector operator * (Vector a, double scale)
+    public static Vector operator * (Vector a, float scale)
     {
-        double newX = a.X * scale;
-        double newY = a.Y * scale;
+        float newX = a.X * scale;
+        float newY = a.Y * scale;
 
         return new Vector(newX, newY);
     }
 
-    public static Vector operator / (Vector a, double scale)
+    public static Vector operator / (Vector a, float scale)
     {
-        double newX = a.X / scale;
-        double newY = a.Y / scale;
+        float newX = a.X / scale;
+        float newY = a.Y / scale;
 
         return new Vector(newX, newY);
 
     }
 
-    public static double Magnitude(Vector vector)
+    public static float Magnitude(Vector vector)
     {
-        return Math.Sqrt((vector.X * vector.X) + (vector.Y * vector.Y));
+        return (float) Math.Sqrt((vector.X * vector.X) + (vector.Y * vector.Y));
     }
 
     public static Vector Normalize(Vector vector)
