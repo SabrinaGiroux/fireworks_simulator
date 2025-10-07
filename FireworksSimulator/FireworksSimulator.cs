@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using ShapeLibrary;
 using DrawingLibrary.Graphics;
 using DrawingLibrary.Input;
@@ -62,8 +61,8 @@ public class FireworksSimulator : Game
             }
             else if (_mouse.IsRightButtonClicked())
             {
-                 // add a rectangle to be drawn
-                _shapes.Add(ShapesFactory.CreateRectangle(mousePosition.X, mousePosition.Y, 100, 100, new Colour(255, 0, 0)));
+                // add a rectangle to be drawn
+                _shapes.Add(ShapesFactory.CreateRectangle(mousePosition.X-50, mousePosition.Y-50, 100, 100, new Colour(0, 255, 0)));
 
             }
             else if (_mouse.IsMiddleButtonClicked())
@@ -73,23 +72,26 @@ public class FireworksSimulator : Game
             }
         }
 
-        // TODO: Add your update logic here
         base.Update(gameTime);
     }
     protected override void Draw(GameTime gameTime)
     {
-       
+
+        _screen.Set();
 
         _shapeRenderer.Begin();
 
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
         foreach (IShape shape in _shapes){
-            _shapeRenderer.Draw(_shapeImage, new Vector2(150, 150), Color.White);
+            _shapeRenderer.DrawShape(shape, 3f);
         }
 
         _shapeRenderer.End();
 
+        _screen.UnSet();
+
+        _screen.Present(new SpritesRenderer(GraphicsDevice));
         
         base.Draw(gameTime);
     }
