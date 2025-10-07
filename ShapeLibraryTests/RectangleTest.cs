@@ -11,15 +11,13 @@ public sealed class RectangleTest
     {
         Rectangle r1 = new Rectangle(50, 50, 100, 100, new Colour(255, 0, 0));
 
-        List<Vector> expectedList = new List<Vector>
-        {
-            new Vector(50, 50),
-            new Vector(150, 50),
-            new Vector(150, 150),
-            new Vector(50, 150),
-        };
+        String expectedList = "(50, 50), (150, 50), (150, 150), (50, 150), ";
+        String actualList = "";
 
-        List<Vector> actualList = r1.Vertices;
+        foreach (Vector vertex in r1.Vertices) {
+            actualList += $"({vertex.X}, {vertex.Y}), ";
+        }
+        
 
         Assert.AreEqual(expectedList, actualList);
     
