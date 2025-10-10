@@ -5,6 +5,7 @@ using ShapeLibrary;
 using DrawingLibrary.Graphics;
 using DrawingLibrary.Input;
 using Fireworks;
+using System;
 
 namespace FireworksSimulator;
 public class FireworksSimulator : Game
@@ -18,7 +19,7 @@ public class FireworksSimulator : Game
     private SpriteBatch _spriteBatch;
     private Texture2D _shapeImage;
 
-    private List<Particle> _particles;
+    private List<IParticle> _particles;
     private List<IShape> _shapes;
     private ShapesRenderer _shapeRenderer;
 
@@ -36,6 +37,8 @@ public class FireworksSimulator : Game
 
         _shapeRenderer = new ShapesRenderer(GraphicsDevice);
         _shapes = new List<IShape>();
+
+        _particles = new List<IParticle>();
 
         base.Initialize();
     }
@@ -59,12 +62,16 @@ public class FireworksSimulator : Game
             if (_mouse.IsLeftButtonClicked())
             {
                 // add a particle to be drawn
-                _particles.Add(ParticleFactory.CreateParticle(mousePosition.X, mousePosition.Y, Color.Red, 255));
+                IParticle particle = ParticleFactory.CreateParticle(mousePosition.X, mousePosition.Y, new Colour(255, 0, 0), 255);
 
-                // 
+                // add a random velocity between -10 and 10
+                Random rand = new Random();
+                float randNum = ((float)rand.NextDouble() * (10 + 10)) + 10;
 
+                particle.ApplyVelocity(new Vector(0, randNum));
 
-                _velocity.ApplyVelocity();
+                _particles.Add(particle);
+
             }
             else if (_mouse.IsRightButtonClicked())
             {
