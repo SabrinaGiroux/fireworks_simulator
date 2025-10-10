@@ -62,13 +62,13 @@ public class FireworksSimulator : Game
             if (_mouse.IsLeftButtonClicked())
             {
                 // add a particle to be drawn
-                IParticle particle = ParticleFactory.CreateParticle(mousePosition.X, mousePosition.Y, new Colour(255, 0, 0), 255);
+                IParticle particle = ParticleFactory.CreateParticle(mousePosition.X - 1, mousePosition.Y - 1, new Colour(255, 0, 0), 255);
 
                 // add a random velocity between -10 and 10
                 Random rand = new Random();
                 float randNum = ((float)rand.NextDouble() * (10 + 10)) + 10;
 
-                particle.ApplyVelocity(new Vector(0, randNum));
+                particle.ApplyVelocity(new Vector(0, -randNum));
 
                 _particles.Add(particle);
 
@@ -76,7 +76,7 @@ public class FireworksSimulator : Game
             else if (_mouse.IsRightButtonClicked())
             {
                 // add a rectangle to be drawn
-                _shapes.Add(ShapesFactory.CreateRectangle(mousePosition.X-50, mousePosition.Y-50, 100, 100, new Colour(0, 255, 0)));
+                _shapes.Add(ShapesFactory.CreateRectangle(mousePosition.X - 50, mousePosition.Y - 50, 100, 100, new Colour(0, 255, 0)));
 
             }
             else if (_mouse.IsMiddleButtonClicked())
@@ -85,8 +85,13 @@ public class FireworksSimulator : Game
 
             }
         }
+ 
+        // move particles 
+        foreach (IParticle particle in _particles)
+        {
 
-        
+            particle.Update();
+        }
 
         base.Update(gameTime);
     }
@@ -99,8 +104,9 @@ public class FireworksSimulator : Game
 
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
-        foreach (IShape shape in _shapes){
-            _shapeRenderer.DrawShape(shape, 3f);
+        foreach (IParticle particle in _particles)
+        {
+            _shapeRenderer.DrawShape(particle.Circle, 3f);
         }
 
         _shapeRenderer.End();
