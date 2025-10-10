@@ -88,7 +88,7 @@ namespace Fireworks
 
             this.Position = newPosition;
 
-            this.Circle.Center = this.Position;
+            this.Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, 1, new Colour(255, 0, 0));
 
             // decrease lifespan by 1
             if (Lifespan == 0)
