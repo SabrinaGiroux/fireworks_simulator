@@ -89,10 +89,16 @@ namespace Fireworks
             this.Position = newPosition;
 
             this.Circle.Center = this.Position;
-            
-            // decrease lifespan by 1
-            Lifespan -= 1;
 
+            // decrease lifespan by 1
+            if (Lifespan == 0)
+            {
+                Done = true;
+            }
+            else
+            {
+                Lifespan -= 1;
+            }
         }
     }
 }

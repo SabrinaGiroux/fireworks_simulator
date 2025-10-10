@@ -4,6 +4,7 @@ using Microsoft.Xna.Framework.Graphics;
 using ShapeLibrary;
 using DrawingLibrary.Graphics;
 using DrawingLibrary.Input;
+using Fireworks;
 
 namespace FireworksSimulator;
 public class FireworksSimulator : Game
@@ -17,6 +18,7 @@ public class FireworksSimulator : Game
     private SpriteBatch _spriteBatch;
     private Texture2D _shapeImage;
 
+    private List<Particle> _particles;
     private List<IShape> _shapes;
     private ShapesRenderer _shapeRenderer;
 
@@ -56,8 +58,13 @@ public class FireworksSimulator : Game
 
             if (_mouse.IsLeftButtonClicked())
             {
-                // add a circle to be drawn
-                _shapes.Add(ShapesFactory.CreateCircle(mousePosition.X, mousePosition.Y, 50, new Colour(255, 0, 0)));
+                // add a particle to be drawn
+                _particles.Add(ParticleFactory.CreateParticle(mousePosition.X, mousePosition.Y, Color.Red, 255));
+
+                // 
+
+
+                _velocity.ApplyVelocity();
             }
             else if (_mouse.IsRightButtonClicked())
             {
@@ -71,6 +78,8 @@ public class FireworksSimulator : Game
 
             }
         }
+
+        
 
         base.Update(gameTime);
     }
