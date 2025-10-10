@@ -14,7 +14,7 @@ internal class Circle : ICircle
     /// <summary>
     /// The location of the center of the circle
     /// </summary>
-    public Vector Center { get; }
+    public Vector Center { get; set; }
     /// <summary>
     /// The vertices that make up the shape.
     /// The list of vertices is created automatically when the property is accessed and cached
