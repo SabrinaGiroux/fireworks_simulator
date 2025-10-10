@@ -34,10 +34,10 @@ namespace Fireworks
         /// <summary>
         /// Returns the amount of frames until the particle expires
         /// </summary>
-        public float Lifespan { get; set; }
+        public int Lifespan { get; set; }
 
 
-        internal Particle(float x, float y, Colour colour, float lifespan)
+        internal Particle(float x, float y, Colour colour, int lifespan)
         {
             this.Position = new Vector(x, y);
             this.Colour = colour;
