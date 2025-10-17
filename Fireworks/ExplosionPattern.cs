@@ -1,0 +1,45 @@
+﻿using System;
+using ShapeLibrary;
+
+namespace Fireworks;
+public class ExplosionPattern : IExplosionPattern
+{
+    private Random _random = new Random();
+    private int? _numberOfParticles;
+    public int NumberOfParticles {
+        get
+        {
+            if (_numberOfParticles == null)
+            {
+                _numberOfParticles = new Random().Next(50, 101);
+            }
+            return (int) _numberOfParticles;
+        }
+    }
+
+    private Vector? _explosionVelocity;
+    public Vector ExplosionVelocity {
+        get
+        {
+            if (_explosionVelocity == null)
+            {
+                float x = (float)_random.NextDouble() * 5 - 2.5f;
+                float y = (float)_random.NextDouble() * 5 - 2.5f;
+                _explosionVelocity = new Vector(x, y);
+            }
+            return (Vector) _explosionVelocity;
+        }
+    }
+        
+
+    private Vector? _launchVelocity;
+    public Vector LaunchVelocity {
+        get {
+            if (_launchVelocity == null)
+            {
+                _launchVelocity = new Vector(0, ((float)_random.NextDouble() * (-10 + 6) - 10));
+            }
+            return (Vector)  _launchVelocity;
+        }
+    }
+}
