@@ -4,11 +4,41 @@
 
 This project is meant to be a fireworks simulator in C#. It has five C# projects involved to do so:
 
-- **FireworksSimulator**: used to visualize the fireworks 
-- **Fireworks**: class used to create Fireworks
-- **DrawingLibrary**: class library for drawing to custom screen + custom mouse
-- **ShapeLibrary**: class used to create shapes
-- **ShapeLibraryTests**: mstest project for testing ShapeLibrary
+### FireworksSimulator 
+A Monogame project used to visualize the fireworks 
+- **FireworksSimulator.cs**
+
+
+### Fireworks
+A class library used to create Fireworks
+
+- **ExplosionPattern.cs**
+- **Firework.cs**
+- **Particle.cs**
+
+
+### DrawingLibrary
+A class library for drawing to custom screen + custom mouse
+
+Graphics:
+- **Screen.cs**
+- **SpritesRenderer.cs**
+- **ShapesRenderer.cs**
+
+Input:
+- **CustomKeyboard.cs**
+- **CustomMouse.cs**
+
+### ShapeLibrary
+A class library used to create shapes
+
+- **Circle.cs** and **Rectangle.cs**
+- **Vector.cs**
+- **Colour.cs**
+
+
+### ShapeLibraryTests: 
+An MStest project for testing ShapeLibrary
 
 # Branches
 
