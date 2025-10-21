@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Graphics;
 using ShapeLibrary;
 using DrawingLibrary.Graphics;
@@ -19,9 +20,14 @@ public class FireworksSimulator : Game
     private SpriteBatch _spriteBatch;
     private Texture2D _shapeImage;
 
+    private FireworkEnvironment _fireworkEnvironment;
     private List<IParticle> _particles;
+
     private List<IShape> _shapes;
     private ShapesRenderer _shapeRenderer;
+
+    private Texture2D _fadeTexture;
+
 
 
     public FireworksSimulator()
@@ -40,6 +46,7 @@ public class FireworksSimulator : Game
         _shapes = new List<IShape>();
 
         _particles = new List<IParticle>();
+        _fireworkEnvironment = new FireworkEnvironment();
 
         base.Initialize();
     }
@@ -47,7 +54,10 @@ public class FireworksSimulator : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _shapeImage = new Texture2D(GraphicsDevice, 50, 50);
-        // TODO: use this.Content to load your game content here
+
+        _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
+
+        _fadeTexture.SetData(new[] { Color.White });
     }
     protected override void Update(GameTime gameTime)
     {
@@ -55,44 +65,29 @@ public class FireworksSimulator : Game
         // Update mouse input
         _mouse.Update();
 
-        Vector2? mousePositionOrNull = _mouse.GetScreenPosition(_screen);
-        if (mousePositionOrNull != null)
+        // Update keyboard input
+        _keyboard.Update();
+
+        if (_keyboard.IsKeyClicked(Keys.Space))
         {
-            Vector2 mousePosition = (Vector2)mousePositionOrNull;
+            // create random colour
+            Random rand = new Random();
+            int r = rand.Next(0, 255);
+            int g = rand.Next(0, 255);
+            int b = rand.Next(0, 255);
 
-            if (_mouse.IsLeftButtonClicked())
-            {
-                // add a particle to be drawn
-                IParticle particle = ParticleFactory.CreateParticle(mousePosition.X - 1, mousePosition.Y - 1, new Colour(255, 0, 0), 255);
+            Colour randomColour = new Colour(r, g, b);
 
-                // add a random velocity between -10 and 10
-                Random rand = new Random();
-                float randNum = ((float)rand.NextDouble() * (10 + 10)) + 10;
+            // create firework
+            Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new ExplosionPattern());
+            _fireworkEnvironment.AddFireworks(firework);
 
-                particle.ApplyVelocity(new Vector(0, -randNum));
-
-                _particles.Add(particle);
-
-            }
-            else if (_mouse.IsRightButtonClicked())
-            {
-                // add a rectangle to be drawn
-                _shapes.Add(ShapesFactory.CreateRectangle(mousePosition.X - 50, mousePosition.Y - 50, 100, 100, new Colour(0, 255, 0)));
-
-            }
-            else if (_mouse.IsMiddleButtonClicked())
-            {
-                _shapes.RemoveAll((shape) => { return true; });
-
-            }
         }
- 
-        // move particles 
-        foreach (IParticle particle in _particles)
-        {
 
-            particle.Update();
-        }
+
+        // update fireworks
+
+        _fireworkEnvironment.UpdateFireworks();
 
         base.Update(gameTime);
     }
@@ -105,11 +100,18 @@ public class FireworksSimulator : Game
 
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
-        foreach (IParticle particle in _particles)
+        foreach (Firework firework in _fireworkEnvironment.Fireworks)
         {
-            _shapeRenderer.DrawShape(particle.Circle, 3f);
+            _shapeRenderer.DrawShape(firework.Launcher.Circle, 3f);
+
+            foreach (IParticle particle in firework.Particles)
+            {
+                _shapeRenderer.DrawShape(particle.Circle, 3f);
+            }
         }
 
+        
+        
         _shapeRenderer.End();
 
         _screen.UnSet();
