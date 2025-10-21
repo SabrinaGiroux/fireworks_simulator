@@ -28,7 +28,7 @@ public class Firework : IFirework
     /// <param name="width"></param>
     /// <param name="height"></param>
     /// <param name="explosionPattern"></param>
-    public Firework(float width, float height, IExplosionPattern explosionPattern)
+    public Firework(float width, float height, Colour colour, IExplosionPattern explosionPattern)
     {
         Random random = new Random();
 
@@ -36,14 +36,18 @@ public class Firework : IFirework
 
         float x = ((float)random.NextDouble() * width);
 
-        this.Launcher = ParticleFactory.CreateParticle(x, height, new Colour(0, 255, 0), lifespan);
+        this.Launcher = ParticleFactory.CreateParticle(x, height,colour, lifespan);
         this.ExplosionPattern = explosionPattern;
+        this.Exploded = false;
+        this.Particles = new List<IParticle>();
     }
 
     public Firework(float width, float height, float x, float y, int lifespan, IExplosionPattern explosionPattern)
     {
         this.Launcher = ParticleFactory.CreateParticle(x, height, new Colour(0, 255, 0), lifespan);
         this.ExplosionPattern = explosionPattern;
+        this.Exploded = false;
+        this.Particles = new List<IParticle>();
     }
 
 
@@ -56,10 +60,29 @@ public class Firework : IFirework
     {
         if (!Exploded)
         {
-            this.Launcher.Update();
-          
+            this.Launcher.ApplyVelocity(ExplosionPattern.LaunchVelocity);
+            this.Launcher.ApplyGravity();
         }
     }
+
+    /// <summary>
+    /// Explode the Firework.
+    /// Appply velocity of explosion velocity
+    /// </summary>
+    private void Explode()
+    {
+        // when firework explodes, add 60-100 particles to the Particles list once
+        for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
+        {
+            int lifespan = new Random().Next(50, 101);
+            IParticle newParticle = ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, new Colour(255, 0, 255), lifespan);
+            newParticle.ApplyVelocity(ExplosionPattern.LaunchVelocity + ExplosionPattern.ExplosionVelocity);
+            newParticle.ApplyGravity();
+            Particles.Add(newParticle);
+           
+        }
+    }
+    
 
     /// <summary>
     /// Updates the fireworks state. 
@@ -76,20 +99,20 @@ public class Firework : IFirework
         {
             Exploded = true;
 
-            // when firework explodes, add 60-100 particles to the Particles list once
-            for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
-            {
-                int lifespan = new Random().Next(50, 101);
-                Particles.Add(ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, new Colour(255, 0, 255), lifespan));
-            }
+            this.Explode();
+        }
+        else
+        {
+            Launcher.Update();
         }
 
         if (Exploded)
         {
-       
+
             // check the if the exploded particles lifespans are over and remove them if yes
-            for (int i = 0;i < Particles.Count; i++)
+            for (int i = 0; i < Particles.Count; i++)
             {
+                Particles[i].Update();
                 if (((Particle)Particles[i]).Lifespan <= 0)
                 {
                     Particles.RemoveAt(i);
