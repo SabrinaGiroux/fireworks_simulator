@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ShapeLibrary\ShapeLibrary.csproj" />
+    <ProjectReference Include="..\Fireworks\Fireworks.csproj" />
   </ItemGroup>
 
 </Project>
