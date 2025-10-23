@@ -75,7 +75,8 @@ public class Firework : IFirework
         for (int i = 0; i < ExplosionPattern.NumberOfParticles; i++)
         {
             int lifespan = new Random().Next(50, 100);
-            IParticle newParticle = ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, Launcher.Colour, lifespan);
+            
+            IParticle newParticle = ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, new Colour(Launcher.Colour.Red + lifespan, Launcher.Colour.Green + lifespan,Launcher.Colour.Blue + lifespan), lifespan);
             newParticle.ApplyVelocity(Launcher.Velocity + new ExplosionPattern().ExplosionVelocity);
             newParticle.ApplyGravity();
             Particles.Add(newParticle);

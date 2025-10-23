@@ -6,29 +6,20 @@ using Fireworks;
 public sealed class FireworkTest
 {
     [TestMethod]
-    public void Create_Firework()
+    public void CreateFireworkTest()
     {
 
     }
 
     [TestMethod]
-    public void Equals_ReturnTrue()
+    public void ClearFireworksTest()
     {
 
     }
 
     [TestMethod]
-    public void Equals_ReturnFalse()
+    public void IsDone_FireworksExplodesTest()
     {
 
     }
-
-
-    [TestMethod]
-    public void InvalidInputs_SetsTo255_0()
-    {
-
-    }
-
-
 }
