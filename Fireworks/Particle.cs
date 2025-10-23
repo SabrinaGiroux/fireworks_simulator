@@ -44,7 +44,8 @@ namespace Fireworks
             this.Lifespan = lifespan;
             this.Velocity = new Vector(0, 0);
             this.Acceleration = new Vector(0, 0);
-            this.Circle = ShapesFactory.CreateCircle(x,y, 1, Colour);
+            this.Circle = ShapesFactory.CreateCircle(x, y, 1, Colour);
+            this.Done = false;
         }
 
 
@@ -73,30 +74,28 @@ namespace Fireworks
         /// </summary>
         public void Update()
         {
-            // update the positon, velocity, and acceleration
-
-            // update acceleration
-            ApplyGravity();
-
-            // 1. find the new velocity
-            Vector newVelocity = this.Acceleration + this.Velocity;
-
-            ApplyVelocity(newVelocity);
-
-            // 2. find the new position
-            Vector newPosition = this.Velocity + this.Position;
-
-            this.Position = newPosition;
-
-            this.Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, 1, new Colour(255, 0, 0));
-
-            // decrease lifespan by 1
             if (Lifespan == 0)
             {
                 Done = true;
             }
             else
             {
+                // update acceleration
+                ApplyGravity();
+
+                // 1. find the new velocity
+                Vector newVelocity = this.Acceleration + this.Velocity;
+
+                ApplyVelocity(newVelocity);
+
+                // 2. find the new position
+                Vector newPosition = this.Velocity + this.Position;
+
+                this.Position = newPosition;
+
+                this.Circle = ShapesFactory.CreateCircle(Position.X, Position.Y, 1, Colour);
+
+                // decrease lifespan by 1
                 Lifespan -= 1;
             }
         }

@@ -102,11 +102,18 @@ public class FireworksSimulator : Game
 
         foreach (Firework firework in _fireworkEnvironment.Fireworks)
         {
-            _shapeRenderer.DrawShape(firework.Launcher.Circle, 3f);
+            if (!firework.Exploded)
+            {
+                _shapeRenderer.DrawShape(firework.Launcher.Circle, 3f);
+            }
 
             foreach (IParticle particle in firework.Particles)
             {
-                _shapeRenderer.DrawShape(particle.Circle, 3f);
+                if (!particle.Done)
+                {
+                     _shapeRenderer.DrawShape(particle.Circle, 3f);
+                }
+               
             }
         }
 
