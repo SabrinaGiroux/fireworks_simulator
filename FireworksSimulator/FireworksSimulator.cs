@@ -98,7 +98,7 @@ public class FireworksSimulator : Game
 
         _shapeRenderer.Begin();
 
-        GraphicsDevice.Clear(Color.CornflowerBlue);
+        GraphicsDevice.Clear(Color.Black);
 
         foreach (Firework firework in _fireworkEnvironment.Fireworks)
         {
