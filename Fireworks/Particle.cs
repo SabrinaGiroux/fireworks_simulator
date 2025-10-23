@@ -1,5 +1,8 @@
 ﻿using ShapeLibrary;
+using System.Runtime.CompilerServices;
 
+
+[assembly: InternalsVisibleTo("ShapeLibraryTests")]
 namespace Fireworks
 {
     internal class Particle : IParticle
@@ -7,15 +10,15 @@ namespace Fireworks
         /// <summary>
         /// Acceleration of the particle
         /// </summary>
-        public Vector Acceleration { get; set;  }
+        public Vector Acceleration { get; set; }
         /// <summary>
         /// Velocity of the Particle
         /// </summary>
-        public Vector Velocity { get; set;  }
+        public Vector Velocity { get; set; }
         /// <summary>
         /// Position of the particle
         /// </summary>
-        public Vector Position { get; set;  }
+        public Vector Position { get; set; }
 
         /// <summary>
         /// The circle representing the particle
@@ -29,7 +32,7 @@ namespace Fireworks
         /// <summary>
         /// Returns true of the particle has expired based on its lifespan.
         /// </summary>
-        public bool Done { get; set;  }
+        public bool Done { get; set; }
 
         /// <summary>
         /// Returns the amount of frames until the particle expires
@@ -54,7 +57,7 @@ namespace Fireworks
         /// </summary>
         public void ApplyGravity()
         {
-            Vector GRAVITY = new Vector((float) 0.0, (float) 0.2);
+            Vector GRAVITY = new Vector((float)0.0, (float)0.2);
             this.Acceleration = GRAVITY;
 
         }
