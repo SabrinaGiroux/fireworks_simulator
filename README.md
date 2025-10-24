@@ -4,9 +4,11 @@
 
 This project is meant to be a fireworks simulator in C#. When you click spacebar, a firework launcher particle will appear and launch into the sky. Once its lifespan has expired, it will explode 60-100 particles in different directions. 
 
+![Fireworks Demo](fireworksDemo.mov)
+
 It has five C# projects involved to do so:
 
-### FireworksSimulator 
+### FireworksSimulator  
 A Monogame project used to visualize the fireworks 
 - **FireworksSimulator.cs**
 
