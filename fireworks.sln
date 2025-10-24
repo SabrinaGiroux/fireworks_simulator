@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FireworksSimulator", "FireworksSimulator\FireworksSimulator.csproj", "{CE6EC40D-6C45-4D63-9CAB-D29E54FE328B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Fireworks", "Fireworks\Fireworks.csproj", "{6AFD4404-6C83-41CA-A7A8-1843FE98DD4A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DrawingLibrary", "DrawingLibrary\DrawingLibrary.csproj", "{DBC7A9DB-158E-4C01-AC4B-2D63E8608AB7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShapeLibrary", "ShapeLibrary\ShapeLibrary.csproj", "{4824AE3B-217D-42A4-B561-63CE970DD3E7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ShapeLibraryTests", "ShapeLibraryTests\ShapeLibraryTests.csproj", "{8D59CBE9-B8E4-49CF-B27E-E3158589C44D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CE6EC40D-6C45-4D63-9CAB-D29E54FE328B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE6EC40D-6C45-4D63-9CAB-D29E54FE328B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE6EC40D-6C45-4D63-9CAB-D29E54FE328B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE6EC40D-6C45-4D63-9CAB-D29E54FE328B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6AFD4404-6C83-41CA-A7A8-1843FE98DD4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6AFD4404-6C83-41CA-A7A8-1843FE98DD4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6AFD4404-6C83-41CA-A7A8-1843FE98DD4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6AFD4404-6C83-41CA-A7A8-1843FE98DD4A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DBC7A9DB-158E-4C01-AC4B-2D63E8608AB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DBC7A9DB-158E-4C01-AC4B-2D63E8608AB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DBC7A9DB-158E-4C01-AC4B-2D63E8608AB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DBC7A9DB-158E-4C01-AC4B-2D63E8608AB7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4824AE3B-217D-42A4-B561-63CE970DD3E7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4824AE3B-217D-42A4-B561-63CE970DD3E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4824AE3B-217D-42A4-B561-63CE970DD3E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4824AE3B-217D-42A4-B561-63CE970DD3E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4BFBDD2F-DC19-4C31-B5C3-5EBD96EE4485}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BFBDD2F-DC19-4C31-B5C3-5EBD96EE4485}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BFBDD2F-DC19-4C31-B5C3-5EBD96EE4485}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BFBDD2F-DC19-4C31-B5C3-5EBD96EE4485}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8D59CBE9-B8E4-49CF-B27E-E3158589C44D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D59CBE9-B8E4-49CF-B27E-E3158589C44D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D59CBE9-B8E4-49CF-B27E-E3158589C44D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D59CBE9-B8E4-49CF-B27E-E3158589C44D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
