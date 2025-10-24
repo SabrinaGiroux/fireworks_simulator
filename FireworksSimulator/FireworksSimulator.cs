@@ -25,6 +25,7 @@ public class FireworksSimulator : Game
 
     private List<IShape> _shapes;
     private ShapesRenderer _shapeRenderer;
+    private SpritesRenderer _spriteRenderer;
 
     private Texture2D _fadeTexture;
 
@@ -43,6 +44,7 @@ public class FireworksSimulator : Game
         _screen = new Screen(GraphicsDevice, Window.ClientBounds.Width, Window.ClientBounds.Height);
 
         _shapeRenderer = new ShapesRenderer(GraphicsDevice);
+        _spriteRenderer = new SpritesRenderer(GraphicsDevice);
         _shapes = new List<IShape>();
 
         _particles = new List<IParticle>();
@@ -96,6 +98,7 @@ public class FireworksSimulator : Game
 
         _screen.Set();
 
+        _spriteRenderer.Begin(true);
         _shapeRenderer.Begin();
 
         GraphicsDevice.Clear(Color.Black);
@@ -117,13 +120,18 @@ public class FireworksSimulator : Game
             }
         }
 
-        
-        
+
+        _spriteRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
+
         _shapeRenderer.End();
+        
+        _spriteRenderer.End();
 
         _screen.UnSet();
 
-        _screen.Present(new SpritesRenderer(GraphicsDevice));
+        
+
+        _screen.Present(_spriteRenderer);
         
         base.Draw(gameTime);
     }
