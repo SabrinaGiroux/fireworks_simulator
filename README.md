@@ -2,7 +2,9 @@
 
 ## Description
 
-This project is meant to be a fireworks simulator in C#. When you click spacebar, a firework launcher particle will appear and launch into the sky. Once its lifespan has expired, it will explode 60-100 particles in different directions. It has five C# projects involved to do so:
+This project is meant to be a fireworks simulator in C#. When you click spacebar, a firework launcher particle will appear and launch into the sky. Once its lifespan has expired, it will explode 60-100 particles in different directions. 
+
+It has five C# projects involved to do so:
 
 ### FireworksSimulator 
 A Monogame project used to visualize the fireworks 
@@ -44,6 +46,9 @@ An MStest project for testing ShapeLibrary
 
 - ProjectSetup: created the five main projects + sln file and created the Colour class
 - Vectors: created the Vectors class, using operator overloading
+- Rectangle: created Rectangle class, which creates a rectangle based on the top left coordinate
+- Shapes: created Shape and Circle class, with math down to get points of a circle
+- Particles: created internal Particle class, with ParticleFactory to create them
 
 ## Setup
 
