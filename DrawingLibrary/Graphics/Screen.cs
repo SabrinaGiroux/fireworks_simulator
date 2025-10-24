@@ -20,10 +20,7 @@ namespace DrawingLibrary.Graphics
         {
             GraphicDevice = graphicDevice;
             // Used this to learn render target: https://docs.monogame.net/articles/getting_to_know/howto/graphics/HowTo_Create_a_RenderTarget.html
-            RenderTarget = new RenderTarget2D(
-                GraphicDevice,
-                width,
-                height);
+            RenderTarget = new RenderTarget2D(GraphicDevice, width, height, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
             Width = RenderTarget.Width;
             Height = RenderTarget.Height;
         }

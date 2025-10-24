@@ -63,9 +63,6 @@ public class FireworksSimulator : Game
     }
     protected override void Update(GameTime gameTime)
     {
-      
-        // Update mouse input
-        _mouse.Update();
 
         // Update keyboard input
         _keyboard.Update();
