@@ -13,7 +13,7 @@ namespace Fireworks
         public Vector ExplosionVelocity {
             get
             {
-                if (_currentIndex <= NumberOfParticles){
+                if (_currentIndex <= _explosionVelocities.Count){
                     _explosionVelocity = _explosionVelocities[_currentIndex];
                     _currentIndex++;
                 }
@@ -46,10 +46,8 @@ namespace Fireworks
 
         public ShapeExplosionPattern(IShape shape)
         {
-            NumberOfParticles = shape.Vertices.Count;
+            NumberOfParticles = 200;
             _explosionVelocities = new List<Vector>();
-
-
 
             // Get list of all explosion vectors
             foreach (Vector vector in shape.Vertices)
@@ -57,22 +55,33 @@ namespace Fireworks
                 // Normalize the vector
                 Vector normalized;
                 float magnitude = Vector.Magnitude(vector);
-                
-                if (magnitude > 0) {
+
+                if (magnitude > 0)
+                {
                     normalized = vector / magnitude;
-                    Console.WriteLine($"{normalized.X}, {normalized.Y}");
                 }
                 else
                 {
                     normalized = new Vector(0, 0);
-                    Console.WriteLine($"{normalized.X}, {normalized.Y}");
                 }
 
+                // Add vector to explosion veloctiy 
+                if (shape.Vertices.Count == 4)
+                {
+                    for (int i = 0; i < 49; i++)
+                    {
+                        Vector newVector;
 
-         
-                // Add vector to explosion veloctiy times by a radius
-                float radius = 2.5f;
-                _explosionVelocities.Add(normalized * radius);
+                        float newX = normalized.X * (float)(i * 0.1);
+                        float newY = normalized.Y * (float)(i * 0.1);
+
+                        newVector = new Vector(newX, newY);
+
+                        
+                        _explosionVelocities.Add(newVector);
+                    }
+                }
+                _explosionVelocities.Add(normalized);
             }
         }
 
