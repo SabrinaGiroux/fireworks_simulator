@@ -21,12 +21,10 @@ public class ExplosionPattern : IExplosionPattern
     public Vector ExplosionVelocity {
         get
         {
-            if (_explosionVelocity == null)
-            {
-                float x = (float)_random.NextDouble() * 5 - 2.5f;
-                float y = (float)_random.NextDouble() * 5 - 2.5f;
-                _explosionVelocity = new Vector(x, y);
-            }
+            float x = (float)_random.NextDouble() * 5 - 2.5f;
+            float y = (float)_random.NextDouble() * 5 - 2.5f;
+            _explosionVelocity = new Vector(x, y);
+            
             return (Vector) _explosionVelocity;
         }
     }
@@ -47,7 +45,7 @@ public class ExplosionPattern : IExplosionPattern
     {
         get
         {
-            return _random.Next(100, 255);
+            return _random.Next(100, 101);
 
         }
     }

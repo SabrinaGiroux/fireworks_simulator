@@ -15,7 +15,6 @@ namespace Fireworks
             {
                 if (_currentIndex < NumberOfParticles){
                     _explosionVelocity = _explosionVelocities[_currentIndex];
-
                     _currentIndex++;
                 }
                 
@@ -58,7 +57,7 @@ namespace Fireworks
                 Vector v = vector / Vector.Magnitude(vector);
 
                 // Add vector to explosion veloctiy times by a radius
-                float radius = 5f;
+                float radius = 2.5f;
                 _explosionVelocities.Add(v * radius);
             }
 
