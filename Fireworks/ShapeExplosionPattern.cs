@@ -5,19 +5,21 @@ namespace Fireworks
     public class ShapeExplosionPattern : IExplosionPattern
     {
         private Random _random = new Random();
-        private List<Vector> _vertices;
+        private List<Vector> _explosionVelocities;
+        private int _currentIndex = 0;
 
         public int NumberOfParticles { get; }
         private Vector? _explosionVelocity;
         public Vector ExplosionVelocity {
             get
             {
-                if (_explosionVelocity == null)
-                {
-                    int randomNum = _random.Next(NumberOfParticles+100);
-                    _explosionVelocity = _vertices[randomNum];
+                if (_currentIndex < NumberOfParticles){
+                    _explosionVelocity = _explosionVelocities[_currentIndex];
+
+                    _currentIndex++;
                 }
-                return (Vector) _explosionVelocity;
+                
+                return (Vector)_explosionVelocity!;
             }
         }
             
@@ -33,12 +35,36 @@ namespace Fireworks
             }
         }
 
+
+        public int ExplosionLifeSpan
+        {
+            get
+            {
+                return 255;
+
+            }
+        }
+
         public ShapeExplosionPattern(IShape shape)
         {
-            _vertices = shape.Vertices;
-            NumberOfParticles = _vertices.Count;
+            NumberOfParticles = shape.Vertices.Count;
+            _explosionVelocities = new List<Vector>();
+
+
+            // Get list of all explosion vectors
+            foreach (Vector vector in shape.Vertices)
+            {
+                // Normalize the vector
+                Vector v = vector / Vector.Magnitude(vector);
+
+                // Add vector to explosion veloctiy times by a radius
+                float radius = 5f;
+                _explosionVelocities.Add(v * radius);
+            }
 
         }
+
+        
 
     }
 }

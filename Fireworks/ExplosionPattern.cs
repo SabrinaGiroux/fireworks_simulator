@@ -37,9 +37,18 @@ public class ExplosionPattern : IExplosionPattern
         get {
             if (_launchVelocity == null)
             {
-                _launchVelocity = new Vector(0, ((float)_random.NextDouble() * (-10 + 6) - 10));
+                _launchVelocity = new Vector(0, (float)_random.NextDouble() * (-10 + 6) - 10);
             }
             return (Vector)  _launchVelocity;
+        }
+    }
+
+    public int ExplosionLifeSpan
+    {
+        get
+        {
+            return _random.Next(100, 255);
+
         }
     }
 }
