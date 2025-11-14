@@ -10,27 +10,31 @@ namespace Fireworks
 
         public int NumberOfParticles { get; }
         private Vector? _explosionVelocity;
-        public Vector ExplosionVelocity {
+        public Vector ExplosionVelocity
+        {
             get
             {
-                if (_currentIndex <= _explosionVelocities.Count){
+                if (_currentIndex <= _explosionVelocities.Count)
+                {
                     _explosionVelocity = _explosionVelocities[_currentIndex];
                     _currentIndex++;
                 }
-                
+
                 return (Vector)_explosionVelocity!;
             }
         }
-            
+
 
         private Vector? _launchVelocity;
-        public Vector LaunchVelocity {
-            get {
+        public Vector LaunchVelocity
+        {
+            get
+            {
                 if (_launchVelocity == null)
                 {
                     _launchVelocity = new Vector(0, (float)_random.NextDouble() * (-10 + 6) - 10);
                 }
-                return (Vector)  _launchVelocity;
+                return (Vector)_launchVelocity;
             }
         }
 
@@ -65,24 +69,28 @@ namespace Fireworks
                     normalized = new Vector(0, 0);
                 }
 
-                // Add vector to explosion veloctiy 
-                if (shape.Vertices.Count == 4)
-                {
-                    for (int i = 0; i < 49; i++)
-                    {
-                        Vector newVector;
 
-                        float newX = normalized.X * (float)(i * 0.1);
-                        float newY = normalized.Y * (float)(i * 0.1);
 
-                        newVector = new Vector(newX, newY);
-
-                        
-                        _explosionVelocities.Add(newVector);
-                    }
-                }
                 _explosionVelocities.Add(normalized);
             }
+        }
+
+        public List<Vector> CreateLine(Vector pointA, Vector pointB, bool isHorizontal)
+        {
+            List<Vector> addedVectors = new List<Vector>();
+
+            for (int i = 0; i < 49; i++)
+            {
+                Vector newVector;
+
+                newVector = new Vector(0, 0);
+
+                _explosionVelocities.Add(newVector);
+            }
+
+            return addedVectors;
+
+
         }
 
     }
