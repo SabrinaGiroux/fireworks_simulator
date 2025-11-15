@@ -113,8 +113,8 @@ public class FireworksSimulator : Game
 
             Colour randomColour = new Colour(r, g, b);
 
-            // Create circle
-            IShape newRectangle = ShapesFactory.CreateRectangle(0,0,100,100, randomColour);
+            // Create rectangle
+            IShape newRectangle = ShapesFactory.CreateRectangle(0,0, 10,5, randomColour);
 
             // create firework
             Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new ShapeExplosionPattern(newRectangle));
