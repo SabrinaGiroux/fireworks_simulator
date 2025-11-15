@@ -50,47 +50,74 @@ namespace Fireworks
 
         public ShapeExplosionPattern(IShape shape)
         {
-            NumberOfParticles = 200;
             _explosionVelocities = new List<Vector>();
 
+
             // Get list of all explosion vectors
-            foreach (Vector vector in shape.Vertices)
+            for (int i = 0; i < shape.Vertices.Count; i++)
             {
-                // Normalize the vector
-                Vector normalized;
-                float magnitude = Vector.Magnitude(vector);
+               Vector currentVector = shape.Vertices[i];
+               Vector nextVector = shape.Vertices[(i + 1) % shape.Vertices.Count];
 
-                if (magnitude > 0)
-                {
-                    normalized = vector / magnitude;
-                }
-                else
-                {
-                    normalized = new Vector(0, 0);
-                }
+               List<Vector> addedVectors = CreateLine(currentVector, nextVector);
 
-
-
-                _explosionVelocities.Add(normalized);
+               foreach (Vector vector in addedVectors)
+               {
+                    Vector normalized = NormalizeVector(vector);
+                    _explosionVelocities.Add(normalized);
+                    
+               }
+               NumberOfParticles = _explosionVelocities.Count;
             }
         }
 
-        public List<Vector> CreateLine(Vector pointA, Vector pointB, bool isHorizontal)
+        /**
+        * Creates a line between two vectors
+        */
+        private List<Vector> CreateLine(Vector pointA, Vector pointB)
         {
             List<Vector> addedVectors = new List<Vector>();
 
-            for (int i = 0; i < 49; i++)
-            {
-                Vector newVector;
+            // Calculate distance between points
+            Vector vectorBetween = new Vector(pointB.X - pointA.X, pointB.Y - pointA.Y);
 
-                newVector = new Vector(0, 0);
+            float distance = Vector.Magnitude(vectorBetween);
+
+            if (distance == 0)
+            {
+                // Return empty list of points
+                return addedVectors;
+            }
+
+            Vector normalizedVector = vectorBetween / distance;
+            for (int i = 0; i < distance; i++)
+            {
+                Vector newVector = pointA + normalizedVector * i;
 
                 _explosionVelocities.Add(newVector);
             }
 
             return addedVectors;
+        }
 
+        /**
+        * Normalizes the vector given a vector
+        */
+        private Vector NormalizeVector(Vector v)
+        {
+            // Normalize the vector
+            Vector normalized;
+            float magnitude = Vector.Magnitude(v);
 
+            if (magnitude > 0)
+            {
+                normalized = v / magnitude;
+            }
+            else
+            {
+                normalized = new Vector(0, 0);
+            }
+            return normalized;
         }
 
     }
