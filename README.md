@@ -51,6 +51,10 @@ An MStest project for testing ShapeLibrary
 - Rectangle: created Rectangle class, which creates a rectangle based on the top left coordinate
 - Shapes: created Shape and Circle class, with math down to get points of a circle
 - Particles: created internal Particle class, with ParticleFactory to create them
+- ShapeExplosionPattern: created Circle and Rectangle shaped fireworks
+- CustomPattern:
+  - For the heart pattern, I found this math to create the shape: 
+    https://mathworld.wolfram.com/HeartCurve.html
 
 ## Setup
 
