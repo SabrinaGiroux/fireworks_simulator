@@ -5,14 +5,14 @@ using System.Runtime.CompilerServices;
 
 namespace ShapeLibrary;
 
-internal class Heart : IShape
+internal class Heart : IHeart
 {
     /// <summary>
     /// The size of the heart
     /// </summary>
     public float Size { get; }
     /// <summary>
-    /// The location of the center of the circle
+    /// The location of the center of the heart
     /// </summary>
     public Vector Center { get; set; }
     /// <summary>
