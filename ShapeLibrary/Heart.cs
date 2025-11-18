@@ -55,10 +55,14 @@ internal class Heart : IHeart
 
         for (int i = 0; i < NUM_OF_POINTS; i++)
         {
+            float t = (float)(i * 2 * Math.PI / NUM_OF_POINTS);
 
-            float xi = 16 * (float) Math.Pow(Math.Sin(i), 3);
-            float yi = (float) (13 *  Math.Cos(i) - 5 * Math.Cos(2*i) - 2 * Math.Cos(3*i) - Math.Cos(4*i)); 
+            float xi = 16 * (float) Math.Pow(Math.Sin(t), 3);
+            float yi = (float) (13 *  Math.Cos(t) - 5 * Math.Cos(2*t) - 2 * Math.Cos(3*t) - Math.Cos(4*t)); 
             
+
+            xi = -xi * (float) 0.05;
+            yi = -yi * (float) 0.05;
             // 2. Add vector to Vertices
             _vertices.Add(new Vector(xi, yi));
         }    
