@@ -70,13 +70,7 @@ public class FireworksSimulator : Game
 
         if (_keyboard.IsKeyClicked(Keys.Space))
         {
-            // create random colour
-            Random rand = new Random();
-            int r = rand.Next(0, 255);
-            int g = rand.Next(0, 255);
-            int b = rand.Next(0, 255);
-
-            Colour randomColour = new Colour(r, g, b);
+            Colour randomColour = ColourFactory.CreateRandomColour();
 
             // create firework
             Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new ExplosionPattern());
@@ -86,13 +80,7 @@ public class FireworksSimulator : Game
 
         else if (_keyboard.IsKeyClicked(Keys.C))
         {
-            // create random colour
-            Random rand = new Random();
-            int r = rand.Next(0, 255);
-            int g = rand.Next(0, 255);
-            int b = rand.Next(0, 255);
-
-            Colour randomColour = new Colour(r, g, b);
+            Colour randomColour = ColourFactory.CreateRandomColour();
 
             // Create circle
             IShape newCircle = ShapesFactory.CreateCircle(0,0, 1, randomColour);
@@ -105,13 +93,7 @@ public class FireworksSimulator : Game
 
         else if (_keyboard.IsKeyClicked(Keys.R))
         {
-            // create random colour
-            Random rand = new Random();
-            int r = rand.Next(0, 255);
-            int g = rand.Next(0, 255);
-            int b = rand.Next(0, 255);
-
-            Colour randomColour = new Colour(r, g, b);
+            Colour randomColour = ColourFactory.CreateRandomColour();
 
             // Create rectangle
             IShape newRectangle = ShapesFactory.CreateRectangle(0,0, 10,5, randomColour);
@@ -140,8 +122,28 @@ public class FireworksSimulator : Game
 
         }
 
-        // update fireworks
+         // Update mouse input
+        _mouse.Update();
 
+        Vector2? mousePositionOrNull = _mouse.GetScreenPosition(_screen);
+        if (mousePositionOrNull != null)
+        {
+            Vector2 mousePosition = (Vector2) mousePositionOrNull;
+
+            if (_mouse.IsLeftButtonClicked())
+            {
+                Colour randomColour = ColourFactory.CreateRandomColour();
+            }
+            else if (_mouse.IsRightButtonClicked())
+            {
+
+
+            }
+        }
+
+
+
+        // update fireworks
         _fireworkEnvironment.UpdateFireworks();
 
         base.Update(gameTime);
