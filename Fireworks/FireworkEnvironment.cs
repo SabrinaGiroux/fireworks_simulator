@@ -1,17 +1,18 @@
 ﻿using System;
+using ShapeLibrary;
 
 namespace Fireworks;
 
 public class FireworkEnvironment
 {
-    public List<IFirework> Fireworks { get; set; } 
+    public List<IFirework> Fireworks { get; set; }
 
     public FireworkEnvironment()
     {
         Fireworks = new List<IFirework>();
     }
 
-	public void AddFireworks(Firework f)
+    public void AddFireworks(Firework f)
     {
         Fireworks.Add(f);
         f.Launch();
@@ -32,6 +33,18 @@ public class FireworkEnvironment
         if (Fireworks.Count >= 50)
         {
             Fireworks.Clear();
+        }
+    }
+
+    public void SetColour(Colour colour)
+    {
+        foreach (Firework f in Fireworks)
+        {
+            foreach (Particle p in f.Particles)
+            {
+                p.Colour = colour;
+                
+            }
         }
     }
 

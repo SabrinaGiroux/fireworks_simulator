@@ -132,7 +132,10 @@ public class FireworksSimulator : Game
 
             if (_mouse.IsLeftButtonClicked())
             {
-                Colour randomColour = ColourFactory.CreateRandomColour();
+                // Create red colour
+                Colour randomColour = ColourFactory.CreateRandomColour(0, 0, 0, 255, 0, 0);
+
+                _fireworkEnvironment.SetColour(randomColour);
             }
             else if (_mouse.IsRightButtonClicked())
             {
