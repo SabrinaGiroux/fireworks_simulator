@@ -90,9 +90,9 @@ namespace Fireworks
             }
 
             Vector normalizedVector = vectorBetween / distance;
-            for (int i = 0; i < distance; i++)
+            for (double i = 0; i < distance; i+=0.1)
             {
-                Vector newVector = pointA + normalizedVector * i;
+                Vector newVector = pointA + normalizedVector * (float) i;
 
                 _explosionVelocities.Add(newVector);
             }
