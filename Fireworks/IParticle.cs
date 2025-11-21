@@ -24,7 +24,7 @@ namespace Fireworks
         /// <summary>
         /// Colour of the particle
         /// </summary>
-        public Colour Colour { get; }
+        public Colour Colour { get; set; }
 
         /// <summary>
         /// Returns true of the particle has expired based on its lifespan.

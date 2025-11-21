@@ -36,14 +36,18 @@ public class FireworkEnvironment
         }
     }
 
-    public void SetColour(Colour colour)
+    public void SetColour(List<int> colourSettings)
     {
         foreach (Firework f in Fireworks)
         {
+            Colour colour = ColourFactory.CreateRandomColour(colourSettings[0], colourSettings[1], colourSettings[2],  colourSettings[3], colourSettings[4], colourSettings[5]);
+
+            f.Launcher.Colour = colour;
             foreach (Particle p in f.Particles)
             {
+                colour = ColourFactory.CreateRandomColour(colourSettings[0], colourSettings[1], colourSettings[2],  colourSettings[3], colourSettings[4], colourSettings[5]);
+
                 p.Colour = colour;
-                
             }
         }
     }

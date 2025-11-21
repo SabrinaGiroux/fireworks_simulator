@@ -28,6 +28,8 @@ public class FireworksSimulator : Game
     private ShapesRenderer _shapeRenderer;
     private SpritesRenderer _spriteRenderer;
 
+    private List<int> _colourSettings;
+
     private Texture2D _fadeTexture;
 
 
@@ -51,6 +53,8 @@ public class FireworksSimulator : Game
         _particles = new List<IParticle>();
         _fireworkEnvironment = new FireworkEnvironment();
 
+        _colourSettings = [0, 0, 0, 255, 255, 255];
+
         base.Initialize();
     }
     protected override void LoadContent()
@@ -70,7 +74,7 @@ public class FireworksSimulator : Game
 
         if (_keyboard.IsKeyClicked(Keys.Space))
         {
-            Colour randomColour = ColourFactory.CreateRandomColour();
+            Colour randomColour = ColourFactory.CreateRandomColour(_colourSettings[0], _colourSettings[1], _colourSettings[2],  _colourSettings[3], _colourSettings[4], _colourSettings[5]);
 
             // create firework
             Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new ExplosionPattern());
@@ -80,7 +84,7 @@ public class FireworksSimulator : Game
 
         else if (_keyboard.IsKeyClicked(Keys.C))
         {
-            Colour randomColour = ColourFactory.CreateRandomColour();
+            Colour randomColour = ColourFactory.CreateRandomColour(_colourSettings[0], _colourSettings[1], _colourSettings[2],  _colourSettings[3], _colourSettings[4], _colourSettings[5]);
 
             // Create circle
             IShape newCircle = ShapesFactory.CreateCircle(0,0, 1, randomColour);
@@ -93,7 +97,7 @@ public class FireworksSimulator : Game
 
         else if (_keyboard.IsKeyClicked(Keys.R))
         {
-            Colour randomColour = ColourFactory.CreateRandomColour();
+            Colour randomColour = ColourFactory.CreateRandomColour(_colourSettings[0], _colourSettings[1], _colourSettings[2],  _colourSettings[3], _colourSettings[4], _colourSettings[5]);
 
             // Create rectangle
             IShape newRectangle = ShapesFactory.CreateRectangle(0,0, 10,5, randomColour);
@@ -105,13 +109,7 @@ public class FireworksSimulator : Game
         }
         else if (_keyboard.IsKeyClicked(Keys.H))
         {
-            // create random colour
-            Random rand = new Random();
-            int r = rand.Next(0, 255);
-            int g = rand.Next(0, 255);
-            int b = rand.Next(0, 255);
-
-            Colour randomColour = new Colour(r, g, b);
+            Colour randomColour = ColourFactory.CreateRandomColour(_colourSettings[0], _colourSettings[1], _colourSettings[2],  _colourSettings[3], _colourSettings[4], _colourSettings[5]);
 
             // Create rectangle
             IShape newHeart = ShapesFactory.CreateHeart(0,0, (float)0.05, randomColour);
@@ -128,19 +126,29 @@ public class FireworksSimulator : Game
         Vector2? mousePositionOrNull = _mouse.GetScreenPosition(_screen);
         if (mousePositionOrNull != null)
         {
-            Vector2 mousePosition = (Vector2) mousePositionOrNull;
+            Vector2 mousePosition = (Vector2)mousePositionOrNull;
 
             if (_mouse.IsLeftButtonClicked())
             {
-                // Create red colour
-                Colour randomColour = ColourFactory.CreateRandomColour(0, 0, 0, 255, 0, 0);
+                _colourSettings = [0, 0, 0, 255, 255, 255];
 
-                _fireworkEnvironment.SetColour(randomColour);
+                _fireworkEnvironment.SetColour(_colourSettings);
+
             }
             else if (_mouse.IsRightButtonClicked())
             {
+                // Create red colours
+                _colourSettings = [50, 0, 0, 255, 50, 50];
 
+                _fireworkEnvironment.SetColour(_colourSettings);
 
+            }
+            else if (_mouse.IsMiddleButtonClicked())
+            {
+                // Create blue colours
+                _colourSettings = [0, 0, 50, 50, 50, 255];
+
+                _fireworkEnvironment.SetColour(_colourSettings);
             }
         }
 
