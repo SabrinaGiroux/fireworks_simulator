@@ -42,8 +42,12 @@ public class Firework : IFirework
         this.Particles = new List<IParticle>();
     }
 
-    public Firework(float x, float y, int lifespan, IExplosionPattern explosionPattern)
+    public Firework(float width, float height, float x, float y, Colour colour, IExplosionPattern explosionPattern)
     {
+        Random random = new Random();
+
+        int lifespan = random.Next(50, 60);
+
         this.Launcher = ParticleFactory.CreateParticle(x, y, new Colour(0, 255, 0), lifespan);
         this.ExplosionPattern = explosionPattern;
         this.Exploded = false;
