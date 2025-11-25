@@ -32,6 +32,7 @@ public class FireworksSimulator : Game
 
     private Texture2D _fadeTexture;
 
+    private Character _character;
 
 
     public FireworksSimulator()
@@ -54,6 +55,8 @@ public class FireworksSimulator : Game
         _fireworkEnvironment = new FireworkEnvironment();
 
         _colourSettings = [0, 0, 0, 255, 255, 255];
+
+        _character = null;
 
         base.Initialize();
     }
@@ -118,6 +121,30 @@ public class FireworksSimulator : Game
             Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new ShapeExplosionPattern(newHeart));
             _fireworkEnvironment.AddFireworks(firework);
 
+        }
+        if (_keyboard.IsKeyClicked(Keys.P))
+        {
+            if (_character == null)
+            {
+                _character = new Character(_screen.Width/2, _screen.Height - 100);
+            }
+            else
+            {
+                _character = null;
+            }
+            
+        }
+        if (_keyboard.IsKeyDown(Keys.Left))
+        {
+            _character?.Move(-2);
+        }
+        else if (_keyboard.IsKeyDown(Keys.Right))
+        {
+            _character?.Move(2);
+        }
+        if (_keyboard.IsKeyClicked(Keys.Up) && _character != null)
+        {
+            _fireworkEnvironment.AddFireworks(_character.CreateFirework(_character.X, _character.Y));
         }
 
          // Update mouse input
@@ -186,6 +213,16 @@ public class FireworksSimulator : Game
             }
         }
 
+        // Draw character if they aren't null
+        if (_character != null)
+        {
+             _spriteRenderer.Draw(
+            _fadeTexture, 
+            new Rectangle((int)_character.X, (int)_character.Y, 20, 20),
+            Color.White
+        );
+        }
+       
 
         _spriteRenderer.Draw(_fadeTexture, new Rectangle(0, 0, _screen.Width, _screen.Height), Color.Black * 0.1f);
 
