@@ -29,7 +29,7 @@ public class FireworkEnvironment
             {
                 for (int j = 0; j < fw.Particles.Count; j++)
                 {
-                    Fireworks.Add(new Firework(0,0, fw.Particles[j].Position.X, fw.Particles[j].Position.Y, 60, new ExplosionPattern()));
+                    Fireworks.Add(new Firework(0,0, fw.Particles[j].Position.X, fw.Particles[j].Position.Y, ColourFactory.CreateRandomColour(), new ExplosionPattern()));
                 }
                 Fireworks.RemoveAt(i);
             }
