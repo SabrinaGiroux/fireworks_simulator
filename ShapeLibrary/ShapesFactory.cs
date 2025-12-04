@@ -17,4 +17,10 @@ public static class ShapesFactory
         return new Rectangle(x, y, width, height, colour);
     }
 
+
+    public static IHeart CreateHeart(float x, float y, float size, Colour colour)
+    {
+        return new Heart(x, y, size, colour);
+    }
+
 }

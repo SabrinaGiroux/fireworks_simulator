@@ -1,4 +1,5 @@
 ﻿using System;
+using ShapeLibrary;
 
 namespace Fireworks;
 
@@ -22,7 +23,24 @@ public class FireworkEnvironment
     {
         for (int i = 0; i < Fireworks.Count; i++)
         {
-            Fireworks[i].Update();
+            Firework fw = (Firework) Fireworks[i];
+
+            if (fw.Exploded && fw.ExplosionPattern is CustomPattern)
+            {
+                for (int j = 0; j < fw.Particles.Count; j++)
+                {
+                    Fireworks.Add(new Firework(0,0, fw.Particles[j].Position.X, fw.Particles[j].Position.Y, 60, new ExplosionPattern()));
+                }
+                Fireworks.RemoveAt(i);
+            }
+            else
+            {
+                 Fireworks[i].Update();
+            }
+           
+
+           
+
         }
         Clear();
     }

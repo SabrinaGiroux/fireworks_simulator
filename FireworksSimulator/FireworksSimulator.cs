@@ -103,7 +103,7 @@ public class FireworksSimulator : Game
 
         }
 
-           else if (_keyboard.IsKeyClicked(Keys.R))
+        else if (_keyboard.IsKeyClicked(Keys.R))
         {
             // create random colour
             Random rand = new Random();
@@ -114,13 +114,47 @@ public class FireworksSimulator : Game
             Colour randomColour = new Colour(r, g, b);
 
             // Create rectangle
-            IShape newRectangle = ShapesFactory.CreateRectangle(0,0, 10,5, randomColour);
+            IShape newRectangle = ShapesFactory.CreateRectangle(0,0, 2,1, randomColour);
 
             // create firework
             Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new ShapeExplosionPattern(newRectangle));
             _fireworkEnvironment.AddFireworks(firework);
 
         }
+        else if (_keyboard.IsKeyClicked(Keys.H))
+        {
+            // create random colour
+            Random rand = new Random();
+            int r = rand.Next(0, 255);
+            int g = rand.Next(0, 255);
+            int b = rand.Next(0, 255);
+
+            Colour randomColour = new Colour(r, g, b);
+
+            // Create rectangle
+            IShape newHeart = ShapesFactory.CreateHeart(0,0, (float)0.05, randomColour);
+
+            // create firework
+            Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new ShapeExplosionPattern(newHeart));
+            _fireworkEnvironment.AddFireworks(firework);
+
+        }
+        else if (_keyboard.IsKeyClicked(Keys.L))
+        {
+            // create random colour
+            Random rand = new Random();
+            int r = rand.Next(0, 255);
+            int g = rand.Next(0, 255);
+            int b = rand.Next(0, 255);
+
+            Colour randomColour = new Colour(r, g, b);
+
+            // create firework
+            Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new CustomPattern());
+            _fireworkEnvironment.AddFireworks(firework);
+
+        }
+
 
         // update fireworks
 
