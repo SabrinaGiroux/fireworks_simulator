@@ -102,7 +102,12 @@ public class Firework : IFirework
         {
             Exploded = true;
 
-            this.Explode();
+            // Only explode if not custom pattern
+            if (ExplosionPattern is not CustomPattern)
+            {
+                this.Explode();
+            }
+            
         }
 
         Launcher.Update();

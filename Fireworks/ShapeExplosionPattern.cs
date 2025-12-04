@@ -90,7 +90,7 @@ namespace Fireworks
             }
 
             Vector normalizedVector = vectorBetween / distance;
-            for (double i = 0; i < distance; i+=0.1)
+            for (float i = 0; i < distance; i+=0.1f)
             {
                 Vector newVector = pointA + normalizedVector * (float) i;
 

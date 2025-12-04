@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Graphics;
@@ -104,7 +104,7 @@ public class FireworksSimulator : Game
             Colour randomColour = ColourFactory.CreateRandomColour(_colourSettings[0], _colourSettings[1], _colourSettings[2],  _colourSettings[3], _colourSettings[4], _colourSettings[5]);
 
             // Create rectangle
-            IShape newRectangle = ShapesFactory.CreateRectangle(0,0, 1,1, randomColour);
+            IShape newRectangle = ShapesFactory.CreateRectangle(0,0, 2,1, randomColour);
 
             // create firework
             Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new ShapeExplosionPattern(newRectangle));
@@ -180,6 +180,22 @@ public class FireworksSimulator : Game
             }
         }
 
+
+        else if (_keyboard.IsKeyClicked(Keys.L))
+        {
+            // create random colour
+            Random rand = new Random();
+            int r = rand.Next(0, 255);
+            int g = rand.Next(0, 255);
+            int b = rand.Next(0, 255);
+
+            Colour randomColour = new Colour(r, g, b);
+
+            // create firework
+            Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new CustomPattern());
+            _fireworkEnvironment.AddFireworks(firework);
+
+        }
 
 
         // update fireworks
