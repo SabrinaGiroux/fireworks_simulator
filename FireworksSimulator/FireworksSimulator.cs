@@ -33,7 +33,7 @@ public class FireworksSimulator : Game
     private Texture2D _fadeTexture;
 
     private Character _character;
-
+    private Texture2D _characterImage;
 
     public FireworksSimulator()
     {
@@ -64,6 +64,7 @@ public class FireworksSimulator : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         _shapeImage = new Texture2D(GraphicsDevice, 50, 50);
+        _characterImage = Content.Load<Texture2D>("fireworkCharacter");
 
         _fadeTexture = new Texture2D(GraphicsDevice, 1, 1);
 
@@ -196,6 +197,7 @@ public class FireworksSimulator : Game
 
         GraphicsDevice.Clear(Color.Black);
 
+
         foreach (Firework firework in _fireworkEnvironment.Fireworks)
         {
             if (!firework.Exploded)
@@ -216,11 +218,9 @@ public class FireworksSimulator : Game
         // Draw character if they aren't null
         if (_character != null)
         {
-             _spriteRenderer.Draw(
-            _fadeTexture, 
-            new Rectangle((int)_character.X, (int)_character.Y, 20, 20),
-            Color.White
-        );
+            _spriteBatch.Begin();
+            _spriteBatch.Draw(_characterImage,new Vector2(_character.X, _character.Y), null, Color.White, 0f, Vector2.Zero, 0.025f, SpriteEffects.None, 0f);
+            _spriteBatch.End();
         }
        
 
