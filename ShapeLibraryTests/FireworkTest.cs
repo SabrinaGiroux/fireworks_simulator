@@ -41,7 +41,7 @@ public sealed class FireworkTest
         Firework f = new Firework(157, 100, new Colour(100, 100, 100), _mockExplosionPattern.Object);
         FireworkEnvironment fireworkEnvironment = new FireworkEnvironment();
 
-        for (int i = 0; i < 51; i++)
+        for (int i = 0; i < 101; i++)
         {
             fireworkEnvironment.AddFireworks(f);
         }
