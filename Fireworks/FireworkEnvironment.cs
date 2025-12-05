@@ -23,14 +23,30 @@ public class FireworkEnvironment
     {
         for (int i = 0; i < Fireworks.Count; i++)
         {
+            Firework fw = (Firework) Fireworks[i];
+
+            if (fw.Exploded && fw.ExplosionPattern is CustomPattern)
+            {
+                for (int j = 0; j < ((CustomPattern)fw.ExplosionPattern).SecondaryParticles; j++)
+                {
+                    Firework newFw = new Firework(0,0, fw.Launcher.Position.X, fw.Launcher.Position.Y, ColourFactory.CreateRandomColour(), new CustomPattern());
+                    AddFireworks(newFw);
+                    
+                }
+                Fireworks.RemoveAt(i);
+                continue;
+            }
+        
             Fireworks[i].Update();
+            
+           
         }
         Clear();
     }
 
     public void Clear()
     {
-        if (Fireworks.Count >= 50)
+        if (Fireworks.Count >= 100)
         {
             Fireworks.Clear();
         }
