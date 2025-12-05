@@ -123,6 +123,16 @@ public class FireworksSimulator : Game
             _fireworkEnvironment.AddFireworks(firework);
 
         }
+         else if (_keyboard.IsKeyClicked(Keys.L))
+        {
+            Colour randomColour = ColourFactory.CreateRandomColour(_colourSettings[0], _colourSettings[1], _colourSettings[2],  _colourSettings[3], _colourSettings[4], _colourSettings[5]);
+
+
+            // create firework
+            Firework firework = new Firework(_screen.Width, _screen.Height, randomColour, new CustomPattern());
+            _fireworkEnvironment.AddFireworks(firework);
+
+        }
         if (_keyboard.IsKeyClicked(Keys.P))
         {
             if (_character == null)

@@ -31,12 +31,16 @@ public class CustomPattern : IExplosionPattern
         
     private Vector? _launchVelocity;
     public Vector LaunchVelocity {
-        get {
-            if (_launchVelocity == null)
-            {
-                _launchVelocity = new Vector(0, (float)_random.NextDouble() * (-10 + 6) - 10);
+
+        get
+        {
+            if (_launchVelocity == null) {
+                float x = (float)_random.NextDouble() * 5 - 2.5f;
+                float y =  (float)_random.NextDouble() *  6 - 10;
+                _launchVelocity = new Vector(x, y);
             }
-            return (Vector)  _launchVelocity;
+            
+            return (Vector) _launchVelocity;
         }
     }
     public int ExplosionLifeSpan
@@ -47,5 +51,5 @@ public class CustomPattern : IExplosionPattern
         }
     }
 
-    public int SecondaryParticles => _random.Next(8, 15);
+    public int SecondaryParticles => _random.Next(1, 5);
 }

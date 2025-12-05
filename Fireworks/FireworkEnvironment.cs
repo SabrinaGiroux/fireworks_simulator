@@ -27,27 +27,26 @@ public class FireworkEnvironment
 
             if (fw.Exploded && fw.ExplosionPattern is CustomPattern)
             {
-                for (int j = 0; j < fw.Particles.Count; j++)
+                for (int j = 0; j < ((CustomPattern)fw.ExplosionPattern).SecondaryParticles; j++)
                 {
-                    Fireworks.Add(new Firework(0,0, fw.Particles[j].Position.X, fw.Particles[j].Position.Y, ColourFactory.CreateRandomColour(), new ExplosionPattern()));
+                    Firework newFw = new Firework(0,0, fw.Launcher.Position.X, fw.Launcher.Position.Y, ColourFactory.CreateRandomColour(), new CustomPattern());
+                    AddFireworks(newFw);
+                    
                 }
                 Fireworks.RemoveAt(i);
+                continue;
             }
-            else
-            {
-                 Fireworks[i].Update();
-            }
+        
+            Fireworks[i].Update();
+            
            
-
-           
-
         }
         Clear();
     }
 
     public void Clear()
     {
-        if (Fireworks.Count >= 50)
+        if (Fireworks.Count >= 100)
         {
             Fireworks.Clear();
         }

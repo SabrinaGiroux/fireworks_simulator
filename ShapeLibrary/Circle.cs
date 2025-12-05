@@ -54,17 +54,18 @@ internal class Circle : ICircle
         float q = (float)(2 * Math.PI) / NUM_OF_POINTS;
 
         // 2. Calculate the coordinates for each point
-        _vertices = new List<Vector>();
+        _vertices = new List<Vector>(200);
 
-        for (int i = 0; i < NUM_OF_POINTS; i++)
+        Parallel.For(0, NUM_OF_POINTS, i =>
         {
             float qi = i * q;
 
-            float xi = Center.X + (float) (Radius * Math.Cos(qi));
-            float yi = Center.Y + (float) (Radius * Math.Sin(qi));
-            
+            float xi = Center.X + (float)(Radius * Math.Cos(qi));
+            float yi = Center.Y + (float)(Radius * Math.Sin(qi));
+
             // 3. Add vector to Vertices
             _vertices.Add(new Vector(xi, yi));
-        }    
+        });
+       
     }
 }
