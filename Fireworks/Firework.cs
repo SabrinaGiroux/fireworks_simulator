@@ -80,7 +80,7 @@ public class Firework : IFirework
             
             IParticle newParticle = ParticleFactory.CreateParticle(Launcher.Position.X, Launcher.Position.Y, new Colour(Launcher.Colour.Red + lifespan, Launcher.Colour.Green + lifespan,Launcher.Colour.Blue + lifespan), lifespan);
             newParticle.ApplyVelocity(Launcher.Velocity + ExplosionPattern.ExplosionVelocity);
-            newParticle.ApplyGravity();
+            // newParticle.ApplyGravity();
             Particles.Add(newParticle);
            
         }

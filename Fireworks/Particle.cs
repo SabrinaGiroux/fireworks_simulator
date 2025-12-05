@@ -84,7 +84,7 @@ namespace Fireworks
             else
             {
                 // update acceleration
-                ApplyGravity();
+                // ApplyGravity();
 
                 // 1. find the new velocity
                 Vector newVelocity = this.Acceleration + this.Velocity;
