@@ -19,17 +19,19 @@ namespace FireworksSimulationBenchmarking
                 stopwatch.Start();
 
                 // Add each firework to the environemtn
-                for (int i = 0; i < 20; i++)
+                for (int i = 0; i < 500; i++)
                 {
                     fireworkEnv.AddFireworks(new Firework(10, 10, new Colour(1, 2, 3), new ExplosionPattern()));
                 }
 
-                // Check firework lifespa
-
                 fireworkEnv.UpdateFireworks();
 
-                Console.WriteLine("Time: " + stopwatch.ElapsedMilliseconds);
-           ;
+                stopwatch.Stop();
+
+                Console.WriteLine("\nTime: " + stopwatch.Elapsed.TotalMilliseconds + "ms");
+
+                stopwatch.Reset();
+           
             }
 
         }
